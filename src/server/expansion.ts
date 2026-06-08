@@ -161,7 +161,7 @@ export const generateProtectionLists = createServerFn({ method: 'POST' })
       ).join('\n')
 
       const msg = await client.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-sonnet-4-6',
         max_tokens: 512,
         system: NBA_SYSTEM_PROMPT,
         messages: [{
@@ -213,7 +213,7 @@ export const evaluateTrade = createServerFn({ method: 'POST' })
     ).join(', ')
 
     const msg = await client.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 512,
       system: NBA_SYSTEM_PROMPT,
       messages: [{
@@ -259,7 +259,7 @@ export const evaluateFreeAgent = createServerFn({ method: 'POST' })
     ).join(', ')
 
     const msg = await client.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 384,
       system: NBA_SYSTEM_PROMPT,
       messages: [{
@@ -303,7 +303,7 @@ export const simulateSeason = createServerFn({ method: 'POST' })
     ).join('\n')
 
     const msg = await client.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 2048,
       system: NBA_SYSTEM_PROMPT,
       messages: [{
@@ -313,7 +313,7 @@ export const simulateSeason = createServerFn({ method: 'POST' })
 Full Roster:
 ${rosterStr}
 
-Generate a realistic season simulation. Expansion teams typically win 20-35 games. Surprise if roster is strong. Give them a narrative arc.
+Important context: Many of these players were previously in limited or poor fits on their old teams. On this expansion franchise they have new roles, fresh starts, and a coach who believes in them. Young players (under 25) with talent may break out with increased opportunity. Veterans who were buried on deep rosters may rediscover their prime. Consider each player's upside and new situation — this team could surprise people. Expansion teams typically win 20-35 games, but a well-constructed roster with players seizing opportunity could reach 40+ wins. Give them a compelling narrative arc that reflects how opportunity transforms careers.
 
 Respond ONLY with JSON matching this exact shape:
 {

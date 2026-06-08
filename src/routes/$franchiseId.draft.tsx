@@ -250,6 +250,24 @@ function DraftPage() {
               </div>
             ))}
           </div>
+          {activeDraftedIds.length >= 1 && (
+            <div className="p-3 border-t border-[#1F1F1F] flex flex-col gap-2">
+              {!canDraftMore && (
+                <p className="text-[10px] text-[#00C853] font-medium text-center">Draft complete!</p>
+              )}
+              <Button
+                onClick={() => saveMutation.mutate()}
+                disabled={saveMutation.isPending}
+                className="w-full h-9 text-xs font-semibold gap-1.5"
+                style={{ background: '#00C853', color: '#0A0A0A' }}
+              >
+                {saveMutation.isPending ? 'Saving…' : <>Finish Draft → Simulate Season <ChevronRight className="w-3.5 h-3.5" /></>}
+              </Button>
+              <p className="text-[9px] text-[#555] text-center leading-tight">
+                Next: sign free agents &amp; trades, then simulate your season
+              </p>
+            </div>
+          )}
         </aside>
       </div>
 
@@ -272,7 +290,7 @@ function DraftPage() {
                 <Button
                   onClick={() => pickPlayer(confirming)}
                   className="font-semibold"
-                  style={{ background: accentColor, color: '#0A0A0A' }}
+                  style={{ background: '#00C853', color: '#0A0A0A' }}
                 >
                   Select for {franchise?.city ?? 'Your Team'}
                 </Button>
